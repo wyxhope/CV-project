@@ -1,0 +1,4 @@
+tracker,pseudo_precision,pseudo_recall,pseudo_f1,mean_matched_iou,unique_track_ids,mean_track_length,single_frame_track_ratio,within_id_gap_count,mean_center_acceleration_px,mean_tracker_latency_ms,estimated_compute_fps,wall_clock_fps
+deepsort,1.0,0.4,0.5714,0.8439,19,4.105,0.2105,8,4.178,10.197,48.455,18.297
+bytetrack,1.0,0.2872,0.4462,0.8187,8,7.0,0.25,1,4.617,0.403,82.514,21.417
+botsort,1.0,0.3282,0.4942,0.8414,12,5.333,0.3333,2,4.532,34.6477,22.709,13.102

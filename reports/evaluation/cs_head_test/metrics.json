@@ -1,0 +1,19 @@
+{
+  "model": "models/cs_head/yolov8n_cs_head/weights/best.pt",
+  "data": "data/cs_head/yolo/data.yaml",
+  "split": "test",
+  "images": 130,
+  "instances_per_class": [
+    197
+  ],
+  "precision": 0.97282,
+  "recall": 0.939086,
+  "map50": 0.955447,
+  "map50_95": 0.622975,
+  "speed_ms_per_image": {
+    "preprocess": 2.09524,
+    "inference": 1.690253,
+    "loss": 0.000963,
+    "postprocess": 0.838797
+  }
+}

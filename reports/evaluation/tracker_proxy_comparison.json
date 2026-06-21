@@ -1,0 +1,93 @@
+{
+  "evaluation_type": "detector-agreement proxy; not ground-truth tracking accuracy",
+  "limitations": "All trackers consume these YOLO detections. The metrics measure detection retention, continuity, smoothness, and runtime; they cannot measure detector errors or true ID switches.",
+  "trackers": {
+    "deepsort": {
+      "frames": 300,
+      "detector_agreement_proxy": {
+        "iou_threshold": 0.5,
+        "detections": 195,
+        "tracks": 78,
+        "matched": 78,
+        "pseudo_precision": 1.0,
+        "pseudo_recall": 0.4,
+        "pseudo_f1": 0.5714,
+        "mean_matched_iou": 0.8439
+      },
+      "track_continuity_proxy": {
+        "unique_track_ids": 19,
+        "mean_observed_length_frames": 4.105,
+        "median_observed_length_frames": 2,
+        "single_frame_track_ratio": 0.2105,
+        "within_id_gap_count": 8,
+        "mean_center_step_px": 6.645,
+        "mean_center_acceleration_px": 4.178
+      },
+      "runtime": {
+        "mean_tracker_latency_ms": 10.197,
+        "mean_compute_latency_ms": 20.6376,
+        "estimated_compute_fps": 48.455,
+        "wall_clock_fps": 18.297,
+        "wall_clock_seconds": 16.3965
+      }
+    },
+    "bytetrack": {
+      "frames": 300,
+      "detector_agreement_proxy": {
+        "iou_threshold": 0.5,
+        "detections": 195,
+        "tracks": 56,
+        "matched": 56,
+        "pseudo_precision": 1.0,
+        "pseudo_recall": 0.2872,
+        "pseudo_f1": 0.4462,
+        "mean_matched_iou": 0.8187
+      },
+      "track_continuity_proxy": {
+        "unique_track_ids": 8,
+        "mean_observed_length_frames": 7.0,
+        "median_observed_length_frames": 2.0,
+        "single_frame_track_ratio": 0.25,
+        "within_id_gap_count": 1,
+        "mean_center_step_px": 8.552,
+        "mean_center_acceleration_px": 4.617
+      },
+      "runtime": {
+        "mean_tracker_latency_ms": 0.403,
+        "mean_compute_latency_ms": 12.1192,
+        "estimated_compute_fps": 82.514,
+        "wall_clock_fps": 21.417,
+        "wall_clock_seconds": 14.0075
+      }
+    },
+    "botsort": {
+      "frames": 300,
+      "detector_agreement_proxy": {
+        "iou_threshold": 0.5,
+        "detections": 195,
+        "tracks": 64,
+        "matched": 64,
+        "pseudo_precision": 1.0,
+        "pseudo_recall": 0.3282,
+        "pseudo_f1": 0.4942,
+        "mean_matched_iou": 0.8414
+      },
+      "track_continuity_proxy": {
+        "unique_track_ids": 12,
+        "mean_observed_length_frames": 5.333,
+        "median_observed_length_frames": 2.0,
+        "single_frame_track_ratio": 0.3333,
+        "within_id_gap_count": 2,
+        "mean_center_step_px": 8.092,
+        "mean_center_acceleration_px": 4.532
+      },
+      "runtime": {
+        "mean_tracker_latency_ms": 34.6477,
+        "mean_compute_latency_ms": 44.0357,
+        "estimated_compute_fps": 22.709,
+        "wall_clock_fps": 13.102,
+        "wall_clock_seconds": 22.8976
+      }
+    }
+  }
+}

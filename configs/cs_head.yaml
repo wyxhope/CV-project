@@ -1,0 +1,56 @@
+project:
+  name: cs-head-tracking
+  output_dir: outputs
+
+detector:
+  # Train this with scripts/train_yolo_dataset.py, or replace model_path with
+  # any YOLO model whose class 0 is a head box.
+  name: yolo
+  model_path: models/cs_head/yolov8n_cs_head/weights/best.pt
+  # Keep low-score boxes so ByteTrack/BoT-SORT can perform second-stage matching.
+  confidence: 0.10
+  iou: 0.50
+  image_size: 960
+  device: 0
+  class_ids: [0]
+
+tracker:
+  name: deepsort
+  deepsort:
+    max_age: 20
+    n_init: 2
+    min_confidence: 0.25
+    max_iou_distance: 0.7
+    max_cosine_distance: 0.3
+    embedder: mobilenet
+    embedder_wts: models/mobilenetv2_bottleneck_wts.pt
+    embedder_gpu: true
+    half: true
+  bytetrack:
+    track_high_thresh: 0.25
+    track_low_thresh: 0.10
+    new_track_thresh: 0.25
+    track_buffer: 20
+    match_thresh: 0.80
+    fuse_score: true
+  botsort:
+    track_high_thresh: 0.25
+    track_low_thresh: 0.10
+    new_track_thresh: 0.25
+    track_buffer: 20
+    match_thresh: 0.80
+    fuse_score: true
+    gmc_method: sparseOptFlow
+    proximity_thresh: 0.50
+    appearance_thresh: 0.80
+    with_reid: true
+    reid_model: models/yolo11n-cls.pt
+
+targeting:
+  # A real CS head detector already returns head boxes, so track the box center.
+  point_mode: center
+  head_ratio: 0.16
+
+visualization:
+  draw_detections: true
+  draw_center_reference: true

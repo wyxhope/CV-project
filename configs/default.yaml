@@ -1,0 +1,53 @@
+project:
+  name: fps-target-tracking
+  output_dir: outputs
+
+detector:
+  name: yolo
+  model_path: models/yolov8n.pt
+  confidence: 0.35
+  iou: 0.50
+  image_size: 640
+  device: 0
+  class_ids: [0]
+  min_area: 180
+
+tracker:
+  name: deepsort
+  deepsort:
+    max_age: 30
+    n_init: 2
+    min_confidence: 0.25
+    max_iou_distance: 0.7
+    max_cosine_distance: 0.3
+    embedder: mobilenet
+    embedder_wts: models/mobilenetv2_bottleneck_wts.pt
+    embedder_gpu: true
+    half: true
+  bytetrack:
+    track_high_thresh: 0.25
+    track_low_thresh: 0.10
+    new_track_thresh: 0.25
+    track_buffer: 30
+    match_thresh: 0.80
+    fuse_score: true
+  botsort:
+    track_high_thresh: 0.25
+    track_low_thresh: 0.10
+    new_track_thresh: 0.25
+    track_buffer: 30
+    match_thresh: 0.80
+    fuse_score: true
+    gmc_method: sparseOptFlow
+    proximity_thresh: 0.50
+    appearance_thresh: 0.80
+    with_reid: true
+    reid_model: models/yolo11n-cls.pt
+
+targeting:
+  point_mode: upper_body
+  head_ratio: 0.16
+
+visualization:
+  draw_detections: true
+  draw_center_reference: true

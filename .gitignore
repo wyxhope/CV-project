@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments, caches, and secrets
+.cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# IDE and OS metadata
+.idea/
+.vscode/
+.DS_Store
+
+# Large datasets and local annotations
+data/raw/
+data/external/
+data/cs_head/
+data/processed/
+datasets/
+
+# Model weights and training artifacts
+models/
+runs/
+*.pt
+*.onnx
+*.engine
+
+# Generated videos, predictions, and runtime summaries
+outputs/*
+!outputs/.gitkeep
+
+# Temporary archives and logs
+*.zip
+*.tar
+*.tar.gz
+*.log
+
+# Evaluation results under reports/evaluation/ are intentionally trackable.
+reports/final_report.md
+reports/final_report.pdf
+proposal.pdf
+cv_final_project_proposal.pdf
